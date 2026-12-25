@@ -4,10 +4,10 @@
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-zippto--night--owl--analytics-181717?logo=github)](https://github.com/RaviYadav1818/zippto-night-owl-analytics)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://share.streamlit.io)
+[![Streamlit](https://img.shields.io/badge/Live%20Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://zippto-night-owl-analytics-muqhapdabdaniuawyvrkwm.streamlit.app/)
 [![SQL](https://img.shields.io/badge/SQL-SQLite%20%2F%20DuckDB-003B57?logo=sqlite&logoColor=white)](sql/q1_to_q12.sql)
 
-**Quick Links:** [Full Report](reports/FULL_REPORT.md) · [1-Page CFO Memo](reports/CFO_MEMO.md) · [Q1–Q12 Answer Table](reports/M3_ANSWER_TABLE.md) · [Executable SQL](sql/q1_to_q12.sql) · [Dashboard Code](dashboard/app.py) · [Original Dataset README](DATASET_README.md)
+**Quick Links:** [🚀 Live Dashboard](https://zippto-night-owl-analytics-muqhapdabdaniuawyvrkwm.streamlit.app/) · [Full Report](reports/FULL_REPORT.md) · [1-Page CFO Memo](reports/CFO_MEMO.md) · [Q1–Q12 Answer Table](reports/M3_ANSWER_TABLE.md) · [Executable SQL](sql/q1_to_q12.sql) · [Dashboard Code](dashboard/app.py) · [Original Dataset README](DATASET_README.md)
 
 ---
 
@@ -317,6 +317,7 @@ python scripts/06_bonus_analysis.py
 python scripts/07_generate_charts.py
 ```
 
-**Deploy on Streamlit Community Cloud:**
-Connect this repo on [share.streamlit.io](https://share.streamlit.io) with branch **`main`** and main file path **`dashboard/app.py`**.  
+**Live Dashboard:** [https://zippto-night-owl-analytics-muqhapdabdaniuawyvrkwm.streamlit.app/](https://zippto-night-owl-analytics-muqhapdabdaniuawyvrkwm.streamlit.app/)
+
+**Deployed on Streamlit Community Cloud** (branch **`main`**, main file path **`dashboard/app.py`**).  
 *(The 177 MB `data/zippto.db` is gitignored; `dashboard/app.py` automatically creates an in-memory SQLite DB from `data/clean/clean_delivered.parquet` in the cloud.)*
