@@ -7,7 +7,7 @@
 
 ## M1 — Data Quality & Cleaning Pipeline
 
-Every issue was detected programmatically ([01_profile_raw.py](file:///C:/Users/RAVI%20CHANDRA%20YADAV/Downloads/DA-zippto_night_owl_v1.1/scripts/01_profile_raw.py)) and fixed sequentially ([02_clean_and_audit.py](file:///C:/Users/RAVI%20CHANDRA%20YADAV/Downloads/DA-zippto_night_owl_v1.1/scripts/02_clean_and_audit.py)). All dimension tables (`customers`, `stores`, `riders`, `experiment_assignment`, `cost_rider_by_hour`) had **0 nulls and 0 duplicates**.
+Every issue was detected programmatically ([01_profile_raw.py](../scripts/01_profile_raw.py)) and fixed sequentially ([02_clean_and_audit.py](../scripts/02_clean_and_audit.py)). All dimension tables (`customers`, `stores`, `riders`, `experiment_assignment`, `cost_rider_by_hour`) had **0 nulls and 0 duplicates**.
 
 | Step | Issue Detected | Rows Affected | Count Before | Count After | Fix Applied |
 |---|---|---:|---:|---:|---|
@@ -83,7 +83,7 @@ $$\text{Total CM} = \text{Variable CM} - \text{Fixed Night Store Cost (₹2,300/
 ---
 
 ## M3 — The 12 Business Questions
-See the complete answer table with executable SQL in [M3_ANSWER_TABLE.md](file:///C:/Users/RAVI%20CHANDRA%20YADAV/Downloads/DA-zippto_night_owl_v1.1/reports/M3_ANSWER_TABLE.md) and [q1_to_q12.sql](file:///C:/Users/RAVI%20CHANDRA%20YADAV/Downloads/DA-zippto_night_owl_v1.1/sql/q1_to_q12.sql).
+See the complete answer table with executable SQL in [M3_ANSWER_TABLE.md](M3_ANSWER_TABLE.md) and [q1_to_q12.sql](../sql/q1_to_q12.sql).
 
 ---
 
@@ -131,12 +131,12 @@ See the complete answer table with executable SQL in [M3_ANSWER_TABLE.md](file:/
 ---
 
 ## M5 — Interactive Dashboard
-Built in Streamlit ([dashboard/app.py](file:///C:/Users/RAVI%20CHANDRA%20YADAV/Downloads/DA-zippto_night_owl_v1.1/dashboard/app.py)): 6 core KPIs (Orders, Net GMV, AOV, Margin/order, Repeat rate, On-time %), 4 filters (City, Hour band, Week, Experiment group), City → Store drill-down, Unit Economics waterfall, Experiment novelty chart, Bonus Forecast tab, and live SQL "Ask the Data" chat.
+Built in Streamlit ([dashboard/app.py](../dashboard/app.py)): 6 core KPIs (Orders, Net GMV, AOV, Margin/order, Repeat rate, On-time %), 4 filters (City, Hour band, Week, Experiment group), City → Store drill-down, Unit Economics waterfall, Experiment novelty chart, Bonus Forecast tab, and live SQL "Ask the Data" chat.
 
 ---
 
 ## M6 — 1-Page CFO Memo
-See [CFO_MEMO.md](file:///C:/Users/RAVI%20CHANDRA%20YADAV/Downloads/DA-zippto_night_owl_v1.1/reports/CFO_MEMO.md).
+See [CFO_MEMO.md](CFO_MEMO.md).
 
 ---
 
@@ -170,4 +170,4 @@ See [CFO_MEMO.md](file:///C:/Users/RAVI%20CHANDRA%20YADAV/Downloads/DA-zippto_ni
 ![Bonus 4-Week Forecast](figures/05_bonus_forecast.png)
 
 ### Bonus 3 — "Ask the Data" Live SQL Chat
-Included directly inside **Tab 5** of [dashboard/app.py](file:///C:/Users/RAVI%20CHANDRA%20YADAV/Downloads/DA-zippto_night_owl_v1.1/dashboard/app.py) — zero API key required, executes real read-only SQLite queries against `data/zippto.db` and exposes the generated SQL for verification.
+Included directly inside **Tab 5** of [dashboard/app.py](../dashboard/app.py) — zero API key required, executes real read-only SQLite queries against `data/zippto.db` and exposes the generated SQL for verification.
