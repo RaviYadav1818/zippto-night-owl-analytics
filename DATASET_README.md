@@ -1,6 +1,5 @@
 # Zippto Night Owl dataset (v1.1)
 
-India AI Open, Round 2, Data Analyst (Build).
 
 - `orders.csv`: about 340,000 raw order rows over 16 weeks (from 3 August 2026), with promo codes, delivery fees, promised and delivered minutes, refunds (negative rows, status REFUNDED) and real-world mess: duplicates, city spellings, UTC and IST timestamps mixed (`source_system`), test orders.
 - `customers.csv`, `stores.csv`, `riders.csv`: dimensions.
