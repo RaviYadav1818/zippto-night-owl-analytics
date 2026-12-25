@@ -1,0 +1,8 @@
+step,issue,rows_affected,count_before,count_after,fix
+0. Raw baseline,Unprocessed orders.csv,0,340249,340249,Loaded raw file untouched as reference
+1. Timezone standardization,"Mixed UTC (legacy_pos, trailing Z) and IST (app) timestamps",102224,340249,340249,Converted legacy_pos UTC timestamps to Asia/Kolkata (IST = UTC+05:30); localized app timestamps as IST
+2. City normalization,"13 raw city variants (casing, trailing spaces, abbreviations/old names: Bombay, mumbai, Bangalore, BLR, bengaluru , Gurgaon, gurugram, Hyd, hyderabad )",102359,340249,340249,"Trimmed whitespace, lowercased, mapped all variants to 4 canonical names (Bengaluru, Mumbai, Gurugram, Hyderabad); verified 100% match with stores.csv"
+3. Deduplication,"Duplicate order_id rows (3,702 extra rows; breakdown: {'DELIVERED': 3477, 'REFUNDED': 123, 'CANCELLED': 102})",3702,340249,336547,"After UTC->IST and city normalization, kept 1 row per order_id (preferring source_system='app')"
+4. Remove test orders,"Internal QA test orders (is_test=True, customer_id='C_TEST_QA'; breakdown: {'DELIVERED': 870, 'CANCELLED': 30})",900,336547,335647,Filtered out all rows where is_test = True
+5. Reconcile negative refund rows,Refunds stored as separate negative-GMV rows with status='REFUNDED' and order_id suffix '-R',10005,335647,325642,"Separated refund rows, converted -gmv to positive refund_amount, left-joined onto base order_id (100% matched DELIVERED orders, 0 orphans)"
+6. Filter to DELIVERED orders,"Non-delivered orders (status='CANCELLED', null delivered_minutes)",8661,325642,316981,Retained in clean_orders_all.parquet for cancellation analysis; filtered to DELIVERED for Q1–Q12 & unit economics

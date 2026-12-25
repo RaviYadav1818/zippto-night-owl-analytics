@@ -1,0 +1,5 @@
+model,val_MAE,val_RMSE,val_MAPE_pct
+14-day Moving Avg,14.5,22.13,2.94
+Log-Trend (Decay) + DOW,16.69,20.32,3.34
+Linear Trend + DOW,23.6,26.7,4.61
+DOW Seasonal Naive,23.4,29.34,4.76
